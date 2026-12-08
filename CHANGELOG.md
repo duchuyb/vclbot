@@ -1,0 +1,73 @@
+# Changelog
+
+All notable public releases of **VCLbot** are documented in this file. VCLbot follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
+
+---
+
+## [1.8.1] — 2026-12-08
+
+### Changed & Fixed
+- **Frontier CLI Streaming UX & Transient Prefill Indicator**:
+  - Replaced permanent pre-stream engine, KV-cache, and prompt-processing log lines with a single transient in-place `120ms` Braille status indicator (`⠋ Reading prompt · 84% (3,120/3,715 tok · 2,635 cached) · 0.6s`) that clears automatically as soon as the first output token streams (`--debug` preserves full engine/router diagnostics).
+  - Replaced the duplicate post-response `[VCLbot Summary]` paragraph with a compact single-line telemetry footer (`✓ VCL syntax verified · ~350 tok · 49.8 tok/s · 9.5s`).
+- **Steady `65,536` Apple Silicon Context Window Across Brief & `-v` Modes**:
+  - Kept `65,536` (`64k`) steady on `>=16 GB` Apple Silicon Macs across both Brief and `-v` / `--verbose` runs—auto-expanding to `131,072` (`128k`) only when an attached `.vcl` file exceeds `2,500` lines (or via `--ctx 128k` / `vclbot config ctx 128k`)—eliminating mid-session `llama-server` restarts and preserving `~50 tok/s` Metal decode throughput on `-v`.
+- **Non-Redundant Frontier Verbose (`-v`) & Brief Output Structure**:
+  - Refined `-v` output into a natural architectural lead-in, clean production VCL (sparse comments on non-obvious invariants only), `### Design & Fastly Caveats` (never repeating inline code comments), and `### Verification`, while preventing unrequested URL path filters (`^/api/`) when not specified by the prompt.
+- **`#FASTLY <hook>` Subroutine Placement Enforcement & Normalizer**:
+  - Added static compiler verification ensuring `#FASTLY <hook>` macros sit strictly inside their matching `sub vcl_<hook> { ... }` block, plus deterministic top-level `#FASTLY` relocation before post-stream packaging.
+- **Drift-Banner False-Positive Fix**:
+  - Eliminated false-positive feedback banners previously triggered by `UNVERIFIED-DRAFT` badges in healthy `-v` validation sections while keeping true uncertainty and static lint warnings covered.
+
+---
+
+## [1.8.0] — 2026-12-08
+
+### Added
+- **Comprehensive Verbose Mode (`-v` / `--verbose`)**:
+  - Remapped `-v` / `--verbose` (`-D` / `--detailed` / `--full` retained as aliases) to **Comprehensive Verbose Answer Mode**, delivering multi-section production Fastly VCL blueprints, architectural trade-offs, platform limits, edge caveats, and verification steps without invalidating local KV-cache snapshots (`--debug` now controls internal router diagnostics on `stderr`).
+- **Expanded Fastly Public-Documentation Corpus (`37` Guides · `15` Domains · `299` Verified Patterns)**:
+  - Deepened all architecture and product guides against official Fastly documentation, including Image Optimizer (`50 MB` source cap, `12,000px` input / `4,096px` AVIF output, `c2pa` v2.4 Content Credentials, transformation pipeline order), Video On-The-Fly Packaging (`OTFP`), Fastly Object Storage (`9` GA regions, path-style `awsv4_sign_with_keys` rules), Fastly Compute (`50 ms` vCPU / `128 MB` Wasm heap / `32` backend fetches / `200` dynamic backends / `KV Store` `if-generation-match`), Fastly DNS (`AXFR` over IPv4 + `TSIG` boundaries), Certainly TLS, Precision Path, and NGWAF out-of-band `waf.inspection.*` variables.
+  - Added **Domain `15` (`15-troubleshooting-and-diagnostics`)** with dedicated Fastly incident runbooks and `TROUBLESHOOT` routing (`503 Unknown wasm backend error`, `503` `obj.response` matrix, `workspace.overflowed`, `Error 54113` loop protection, `421 Misdirected Request` mTLS coalescing, `_fs_ch_cp_*` bot challenge loops, `Fastly-Cookie-Overflow`, post-cache CSP soft-purge rules, and cache `MISS`/`HIT-PASS` diagnostics).
+- **Interactive Shell (`vclbot shell` / `vclbot -i`)**:
+  - Persistent multi-turn REPL maintaining warm `llama-server` KV state across turns with `readline` history, tab completion, and slash commands (`/mode`, `/lint`, `/review`, `/sim`, `/troubleshoot`, `/copy`, `/save`, `/fiddle`, `/theme`, `/ctx`, `/model`, `/status`, `/doctor`, `/clear`, `/help`, `/exit`).
+- **Persistent CLI Configuration (`vclbot config`)**:
+  - Manage standing defaults via `vclbot config [show | mode brief|verbose | ctx auto|16k|32k|64k|128k | model <alias> | theme <name> | reset]` (`0600` local preferences).
+- **Apple Silicon Metal & `Qwen3.5-4B-Q8_0` (`4b-q8`) Support**:
+  - Tiered Apple Silicon context and batch tuning (`64,536` default context on `>=16 GB` Macs, auto-scaling up to `131,072` on `>=24 GB` Macs in verbose/large-file runs, `-ctk q8_0 -ctv q8_0` quantized KV cache on Metal, P-core thread sizing, `-b 4096 -ub 2048`, and `launchd` `vclbot service` support on macOS).
+  - Added `vclbot setup --model 4b-q8` (`Qwen3.5-4B-Q8_0.gguf`, `~4.2 GiB`) for near-FP16 local fidelity on `>=16 GB` hosts.
+- **Semantic Terminal Rendering & Lifecycle Banners**:
+  - Scope-colored inline VCL identifiers inside Markdown prose, severity/status/HTTP code badges, formatted Markdown tables and callout blocks, and clean single-banner status frames on `vclbot start`, `vclbot restart`, and `vclbot stop`.
+
+### Changed & Fixed
+- **Progressive `--help` vs. `--help-all`**: `vclbot --help` now presents a focused 10-flag core reference and 4 subcommand groups, while `vclbot --help-all` prints the exhaustive option and environment variable catalog.
+- **Prompt & Workspace Security Hardening**: Added prompt-extraction refusal guards, custom-instruction sanitization, tightened off-topic scope classification, structured GitHub Issue bug reporting (`Goal`, `Issue`, `Logs`, `Environment`), and traversal-safe archive extraction in `vclbot setup` / `vclbot upgrade`.
+- **Nuitka Onefile Startup Caching**: Standalone `vclbot-engine` builds now cache their extracted runtime directory per version for faster CLI startup.
+
+---
+
+## [1.7.5] — 2026-12-01
+- Hardened macOS Nuitka TLS certificate verification (`CERT_REQUIRED` with system Keychain fallback, never `--insecure`).
+- Added opt-in `[EXPERIMENTAL]` `Qwen3.5-9B-Q4_K_M.gguf` (`9b`, `5.29 GiB`) support in `vclbot setup --model 9b` and `vclbot switch 9b` with low-RAM OOM warnings and isolated per-model KV snapshots.
+
+## [1.7.4] — 2026-12-01
+- Refined hybrid `Qwen3.5` `llama-server` slot flag compatibility across `4b` and `9b` local models and persisted model selection in `ui_prefs.json` (`0600`).
+
+## [1.7.3] — 2026-12-01
+- Added Retina vector SVG diagrams (`assets/*.svg`) and refreshed documentation layout and `SECURITY.md` checksum examples.
+
+## [1.7.2] — 2026-12-01
+- **Cross-Platform Local-First Installation**:
+  - Universal installer (`install.sh`) for **macOS Apple Silicon (`macos-arm64`)**, **Linux x86_64 (`linux-x86_64`)**, and **Linux ARM64 / Raspberry Pi 5 (`linux-arm64`)** with SHA-256 verification.
+  - Added `vclbot setup` (`--local` default for macOS/Linux; `--rpi5` optional appliance profile) and `vclbot upgrade` (`--pack-only` hot updates).
+  - Hardened loopback `llama-server` authentication via `--api-key-file` (`0600`) and owner-only state/cache directories (`0700`).
+
+## [1.7.0] — 2026-11-30
+- Enforced strict local loopback inference (`127.0.0.1:8080`), native executable verification for `llama-server`, and multi-OS release packaging.
+
+## [1.6.1] — 2026-11-30
+- Compiled native standalone `vclbot-engine` binary paired with AES-256-GCM verified `vclbot_corpus.pack` and `vclbot check-update` (24-hour non-blocking TTY cache).
+
+## [1.6.0] — 2026-11-29
+- Reduced Raspberry Pi 5 physical RAM usage by **`2.49 GiB` (`6.12 -> 3.64 GiB` RSS)** via automatic `--no-mmap` + `--ctx-checkpoints 3` on `<=8.5 GiB` hosts.
+- Added `vclbot outline`, heredoc-safe `vclbot fmt`, SSH/`tmux` OSC-52 `vclbot copy` / `-y`, `vclbot kv` snapshot manager, `vclbot ctx`, and pre-compiled O(1) router index (`<40ms` `-V` startup).
