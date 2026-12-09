@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="VCLbot Live Terminal Output Showing Syntax-Highlighted Fastly VCL and Static Compiler Validation">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#090D13"/>
+    </linearGradient>
+    <linearGradient id="titleBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#161B22"/>
+      <stop offset="100%" stop-color="#1C2330"/>
+    </linearGradient>
+    <clipPath id="termClip">
+      <rect x="0" y="0" width="1200" height="500" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#termClip)">
+    <rect width="1200" height="500" fill="url(#termBg)"/>
+    <!-- Window Title Bar -->
+    <rect x="0" y="0" width="1200" height="42" fill="url(#titleBar)"/>
+    <line x1="0" y1="42" x2="1200" y2="42" stroke="#30363D" stroke-width="1"/>
+    <circle cx="24" cy="21" r="6" fill="#FF5F56"/>
+    <circle cx="44" cy="21" r="6" fill="#FFBD2E"/>
+    <circle cx="64" cy="21" r="6" fill="#27C93F"/>
+    <text x="600" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#8B949E">vclbot — theme: fastly-dark · model: Qwen3.5-4B-Q4_K_M · loopback: 127.0.0.1:8080</text>
+    <rect x="1038" y="10" width="142" height="22" rx="11" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="1109" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#34D399">100% LOCAL</text>
+
+    <!-- Command Prompt -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5">
+      <text x="26" y="76" fill="#34D399" font-weight="700">$</text>
+      <text x="44" y="76" fill="#F8FAFC" font-weight="700">vclbot</text>
+      <text x="106" y="76" fill="#38BDF8">-y</text>
+      <text x="132" y="76" fill="#FDE68A">"write an ERL of 20 req/min on /api/ and block offenders for 5 minutes"</text>
+
+      <!-- Telemetry Line -->
+      <text x="26" y="102" fill="#8B949E">[VCLbot] Skill 07 (Edge Rate Limiting) · KV cache restored in</text>
+      <text x="554" y="102" fill="#34D399" font-weight="700">0.42s</text>
+      <text x="606" y="102" fill="#8B949E">(94% hit) · 100% offline</text>
+
+      <!-- Code Card Background -->
+      <rect x="24" y="118" width="1152" height="314" rx="10" fill="#111722" stroke="#263244" stroke-width="1"/>
+      <!-- Gutter -->
+      <rect x="25" y="119" width="46" height="312" rx="9" fill="#0D121B"/>
+      <g fill="#475569" font-size="13" text-anchor="end">
+        <text x="60" y="144">1</text>
+        <text x="60" y="166">2</text>
+        <text x="60" y="188">3</text>
+        <text x="60" y="210">4</text>
+        <text x="60" y="232">5</text>
+        <text x="60" y="254">6</text>
+        <text x="60" y="276">7</text>
+        <text x="60" y="298">8</text>
+        <text x="60" y="320">9</text>
+        <text x="60" y="342">10</text>
+        <text x="60" y="364">11</text>
+        <text x="60" y="386">12</text>
+        <text x="60" y="408">13</text>
+      </g>
+
+      <!-- Syntax Highlighted Fastly VCL (3-scope fastly-dark palette) -->
+      <!-- Line 1 -->
+      <text x="86" y="144" fill="#FF6B6E" font-weight="700">ratecounter</text>
+      <text x="190" y="144" fill="#F8FAFC">rc_api_20rpm {}</text>
+      <text x="356" y="144" fill="#FF6B6E" font-weight="700">penaltybox</text>
+      <text x="452" y="144" fill="#F8FAFC">pb_api_5m {}</text>
+
+      <!-- Line 2 -->
+      <text x="86" y="166" fill="#FF6B6E" font-weight="700">sub</text>
+      <text x="120" y="166" fill="#FDE047" font-weight="700">vcl_recv</text>
+      <text x="198" y="166" fill="#CBD5E1">{</text>
+
+      <!-- Line 3 -->
+      <text x="86" y="188" fill="#FB923C" font-weight="700">#FASTLY recv</text>
+
+      <!-- Line 4 -->
+      <text x="104" y="210" fill="#FF6B6E" font-weight="700">if</text>
+      <text x="128" y="210" fill="#CBD5E1">(</text>
+      <text x="138" y="210" fill="#38BDF8">fastly.ff.visits_this_service</text>
+      <text x="400" y="210" fill="#F472B6">==</text>
+      <text x="424" y="210" fill="#C084FC">0</text>
+      <text x="440" y="210" fill="#F472B6">&amp;&amp;</text>
+      <text x="466" y="210" fill="#38BDF8">req.url.path</text>
+      <text x="578" y="210" fill="#F472B6">~</text>
+      <text x="596" y="210" fill="#4ADE80">"^/api/"</text>
+      <text x="668" y="210" fill="#CBD5E1">) {</text>
+
+      <!-- Line 5 -->
+      <text x="122" y="232" fill="#FF6B6E" font-weight="700">if</text>
+      <text x="146" y="232" fill="#CBD5E1">(</text>
+      <text x="156" y="232" fill="#FDE047">penaltybox.has</text>
+      <text x="280" y="232" fill="#CBD5E1">(pb_api_5m,</text>
+      <text x="386" y="232" fill="#38BDF8">client.ip</text>
+      <text x="466" y="232" fill="#CBD5E1">)) {</text>
+      <text x="506" y="232" fill="#FF6B6E" font-weight="700">error</text>
+      <text x="558" y="232" fill="#C084FC">849</text>
+      <text x="592" y="232" fill="#4ADE80">"Rate Limit Ban"</text>
+      <text x="734" y="232" fill="#CBD5E1">; }</text>
+
+      <!-- Line 6 -->
+      <text x="122" y="254" fill="#FF6B6E" font-weight="700">if</text>
+      <text x="146" y="254" fill="#CBD5E1">(</text>
+      <text x="156" y="254" fill="#FDE047">ratelimit.ratecounter_increment</text>
+      <text x="428" y="254" fill="#CBD5E1">(rc_api_20rpm,</text>
+      <text x="560" y="254" fill="#38BDF8">client.ip</text>
+      <text x="640" y="254" fill="#CBD5E1">,</text>
+      <text x="654" y="254" fill="#C084FC">1</text>
+      <text x="664" y="254" fill="#CBD5E1">)</text>
+      <text x="678" y="254" fill="#F472B6">&gt;</text>
+      <text x="694" y="254" fill="#C084FC">20</text>
+      <text x="714" y="254" fill="#CBD5E1">) {</text>
+
+      <!-- Line 7 -->
+      <text x="140" y="276" fill="#FDE047">penaltybox.add</text>
+      <text x="264" y="276" fill="#CBD5E1">(pb_api_5m,</text>
+      <text x="370" y="276" fill="#38BDF8">client.ip</text>
+      <text x="450" y="276" fill="#CBD5E1">,</text>
+      <text x="464" y="276" fill="#C084FC">5m</text>
+      <text x="484" y="276" fill="#CBD5E1">);</text>
+      <text x="510" y="276" fill="#FF6B6E" font-weight="700">error</text>
+      <text x="562" y="276" fill="#C084FC">849</text>
+      <text x="596" y="276" fill="#4ADE80">"Exceeded 20 RPM"</text>
+      <text x="748" y="276" fill="#CBD5E1">;</text>
+
+      <!-- Line 8 -->
+      <text x="86" y="298" fill="#CBD5E1">    }  }  }</text>
+
+      <!-- Line 9 -->
+      <text x="86" y="320" fill="#FF6B6E" font-weight="700">sub</text>
+      <text x="120" y="320" fill="#FDE047" font-weight="700">vcl_error</text>
+      <text x="206" y="320" fill="#CBD5E1">{</text>
+      <text x="224" y="320" fill="#FB923C" font-weight="700">#FASTLY error</text>
+
+      <!-- Line 10 -->
+      <text x="104" y="342" fill="#FF6B6E" font-weight="700">if</text>
+      <text x="128" y="342" fill="#CBD5E1">(</text>
+      <text x="138" y="342" fill="#A78BFA">obj.status</text>
+      <text x="232" y="342" fill="#F472B6">==</text>
+      <text x="256" y="342" fill="#C084FC">849</text>
+      <text x="284" y="342" fill="#CBD5E1">) {</text>
+      <text x="316" y="342" fill="#FF6B6E" font-weight="700">set</text>
+      <text x="350" y="342" fill="#A78BFA">obj.status</text>
+      <text x="444" y="342" fill="#F472B6">=</text>
+      <text x="460" y="342" fill="#C084FC">429</text>
+      <text x="488" y="342" fill="#CBD5E1">;</text>
+      <text x="504" y="342" fill="#FF6B6E" font-weight="700">set</text>
+      <text x="538" y="342" fill="#A78BFA">obj.http.Retry-After</text>
+      <text x="720" y="342" fill="#F472B6">=</text>
+      <text x="736" y="342" fill="#4ADE80">"300"</text>
+      <text x="782" y="342" fill="#CBD5E1">;</text>
+
+      <!-- Line 11 -->
+      <text x="122" y="364" fill="#FF6B6E" font-weight="700">set</text>
+      <text x="156" y="364" fill="#A78BFA">obj.http.Content-Type</text>
+      <text x="346" y="364" fill="#F472B6">=</text>
+      <text x="362" y="364" fill="#4ADE80">"application/json; charset=utf-8"</text>
+      <text x="654" y="364" fill="#CBD5E1">;</text>
+
+      <!-- Line 12 -->
+      <text x="122" y="386" fill="#FF6B6E" font-weight="700">synthetic</text>
+      <text x="208" y="386" fill="#4ADE80">{json"{"status":429,"error":"rate_limit_exceeded","retry_after":300}"json}</text>
+      <text x="862" y="386" fill="#CBD5E1">;</text>
+
+      <!-- Line 13 -->
+      <text x="122" y="408" fill="#FF6B6E" font-weight="700">return</text>
+      <text x="176" y="408" fill="#CBD5E1">(deliver);  }  }</text>
+    </g>
+
+    <!-- Bottom Verification & Clipboard Banner -->
+    <rect x="24" y="446" width="1152" height="36" rx="8" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-opacity="0.55"/>
+    <text x="42" y="469" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#34D399">✓ [VCLbot Lint PASS]</text>
+    <text x="218" y="469" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#D1FAE5">40+ compiler, scope, shielding &amp; sub-1-RPS guards (0 errors) · Copied to clipboard (OSC-52)</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="498.5" rx="14" fill="none" stroke="#30363D" stroke-width="1.5"/>
+</svg>
