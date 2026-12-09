@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a VCL generation error, Fastly documentation discrepancy, CLI issue, or AI drift in VCLbot.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **VCLbot**! All four fields below are **required** so **Huy B.** can reproduce and fix the issue quickly.
+        *(Never paste live Fastly API tokens, private keys, or customer secrets.)*
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: "1. Goal"
+      description: "What Fastly VCL pattern, security policy, or CLI task were you trying to accomplish?"
+      placeholder: "e.g., Generate a shielded multi-origin director with Saint Mode failover using `vclbot -v \"...\"`"
+    validations:
+      required: true
+
+  - type: textarea
+    id: issue
+    attributes:
+      label: "2. Issue / Unexpected Behavior"
+      description: "What happened vs. what you expected (e.g., VCL compile error, wrong Fastly limit, CLI crash, or AI drift)?"
+      placeholder: "Describe the exact error or discrepancy..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "3. Exact Command & Logs"
+      description: "Paste the exact `vclbot` command and terminal output / error trace."
+      render: shell
+      placeholder: |
+        $ vclbot -v "..."
+        [paste terminal output or error log here]
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "4. Environment (`vclbot doctor`)"
+      description: "OS, chip/RAM (e.g., macOS M3 Pro 24 GB / Raspberry Pi 5 8 GB / Ubuntu x86_64), VCLbot version, and GGUF model."
+      render: shell
+      placeholder: |
+        Paste `vclbot doctor` or `vclbot about` output here
+    validations:
+      required: true
