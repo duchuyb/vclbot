@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="VCLbot — 100% Local Fastly VCL and Edge Security Engineering Assistant">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="52%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="crimsonGlow" cx="14%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#FF282D" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#FF282D" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FF282D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="88%" cy="74%" r="44%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#06B6D4" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF282D"/>
+      <stop offset="48%" stop-color="#FF5B5E"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF282D"/>
+      <stop offset="100%" stop-color="#C81E24"/>
+    </linearGradient>
+    <linearGradient id="wordmarkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#94A3B8" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="300" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Background -->
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect width="1200" height="300" fill="url(#dotGrid)"/>
+    <rect width="1200" height="300" fill="url(#crimsonGlow)"/>
+    <rect width="1200" height="300" fill="url(#cyanGlow)"/>
+
+    <!-- Top gradient accent bar -->
+    <rect x="0" y="0" width="1200" height="4" fill="url(#accentBar)"/>
+
+    <!-- Decorative Edge POP mesh lines (right side) -->
+    <g stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.2" fill="none">
+      <path d="M870 46 L985 88 L1095 44 L1158 122 L1048 188 L930 152 Z"/>
+      <path d="M985 88 L1048 188"/>
+      <path d="M930 152 L1158 122"/>
+      <path d="M870 46 L930 152"/>
+    </g>
+    <g>
+      <circle cx="870" cy="46" r="4" fill="#FF282D" fill-opacity="0.85"/>
+      <circle cx="985" cy="88" r="5" fill="#38BDF8" fill-opacity="0.85"/>
+      <circle cx="1095" cy="44" r="3.5" fill="#38BDF8" fill-opacity="0.65"/>
+      <circle cx="1158" cy="122" r="4.5" fill="#FF282D" fill-opacity="0.80"/>
+      <circle cx="1048" cy="188" r="5" fill="#10B981" fill-opacity="0.85"/>
+      <circle cx="930" cy="152" r="4" fill="#F8FAFC" fill-opacity="0.60"/>
+    </g>
+
+    <!-- Floating Edge Telemetry Mini-Card (right) -->
+    <g transform="translate(888, 56)">
+      <rect x="0" y="0" width="268" height="122" rx="12" fill="#0B1120" fill-opacity="0.82" stroke="#1E293B" stroke-width="1.2"/>
+      <circle cx="18" cy="18" r="4.5" fill="#FF282D"/>
+      <circle cx="33" cy="18" r="4.5" fill="#F59E0B"/>
+      <circle cx="48" cy="18" r="4.5" fill="#10B981"/>
+      <text x="66" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#94A3B8">127.0.0.1:8080 · local</text>
+      <line x1="12" y1="32" x2="256" y2="32" stroke="#1E293B" stroke-width="1"/>
+      <text x="16" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#38BDF8">sub</text>
+      <text x="44" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#F8FAFC">vcl_recv {</text>
+      <text x="24" y="74" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#FF6B6E">#FASTLY recv</text>
+      <text x="24" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#A5F3FC">client.ip</text>
+      <text x="96" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#94A3B8">~</text>
+      <text x="110" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#34D399">edge_allow</text>
+      <text x="16" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#F8FAFC">}</text>
+      <text x="148" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#34D399">✓ 40+ guards</text>
+    </g>
+
+    <!-- Left Geometric Emblem (Shield + Terminal Chevron) -->
+    <g transform="translate(52, 58)">
+      <rect x="0" y="0" width="112" height="112" rx="24" fill="#161E2E" stroke="#334155" stroke-width="1.5"/>
+      <path d="M56 16 L90 29 L90 58 C90 79 75 93 56 100 C37 93 22 79 22 58 L22 29 Z" fill="url(#shieldFill)"/>
+      <path d="M56 23 L83 33.5 L83 57.5 C83 74.5 71 86 56 92 C41 86 29 74.5 29 57.5 L29 33.5 Z" fill="#0B0F17" fill-opacity="0.22"/>
+      <!-- Terminal prompt inside shield -->
+      <path d="M40 48 L53 58 L40 68" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="57" y1="68" x2="73" y2="68" stroke="#A5F3FC" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Title + Version Pill -->
+    <text x="190" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5" fill="url(#wordmarkGrad)">VCLbot</text>
+
+    <g transform="translate(418, 76)">
+      <rect x="0" y="0" width="84" height="32" rx="16" fill="#FF282D" fill-opacity="0.18" stroke="#FF282D" stroke-width="1.2"/>
+      <text x="42" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#FF6B6E">v1.8.4</text>
+    </g>
+
+    <g transform="translate(514, 76)">
+      <rect x="0" y="0" width="166" height="32" rx="16" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.65" stroke-width="1.2"/>
+      <text x="83" y="21" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#67E8F9">100% LOCAL · OFFLINE</text>
+    </g>
+
+    <!-- Tagline -->
+    <text x="192" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#CBD5E1">Fastly VCL &amp; Edge Security Engineering Assistant</text>
+    <text x="192" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" fill="#94A3B8">Runs natively on macOS Apple Silicon &amp; Linux — zero cloud API keys, zero Raspberry Pi required.</text>
+
+    <!-- Bottom Sleek Capability Pills -->
+    <g transform="translate(52, 224)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="214" height="36" rx="10" fill="#1E293B" fill-opacity="0.85" stroke="#334155"/>
+      <circle cx="18" cy="18" r="4.5" fill="#34D399"/>
+      <text x="32" y="22.5" fill="#E2E8F0">Qwen3.5-4B · 2.6 GiB Local</text>
+
+      <rect x="228" y="0" width="212" height="36" rx="10" fill="#1E293B" fill-opacity="0.85" stroke="#334155"/>
+      <circle cx="246" cy="18" r="4.5" fill="#38BDF8"/>
+      <text x="260" y="22.5" fill="#E2E8F0">macOS Metal · Linux · Pi 5</text>
+
+      <rect x="454" y="0" width="186" height="36" rx="10" fill="#1E293B" fill-opacity="0.85" stroke="#334155"/>
+      <circle cx="472" cy="18" r="4.5" fill="#FF282D"/>
+      <text x="486" y="22.5" fill="#E2E8F0">40+ Compiler Guards</text>
+
+      <rect x="654" y="0" width="176" height="36" rx="10" fill="#1E293B" fill-opacity="0.85" stroke="#334155"/>
+      <circle cx="672" cy="18" r="4.5" fill="#F59E0B"/>
+      <text x="686" y="22.5" fill="#E2E8F0">&lt;1s KV-Cache Restore</text>
+
+      <rect x="844" y="0" width="252" height="36" rx="10" fill="#1E293B" fill-opacity="0.85" stroke="#334155"/>
+      <circle cx="862" cy="18" r="4.5" fill="#A78BFA"/>
+      <text x="876" y="22.5" fill="#E2E8F0">15 Domains · 299 Verified Patterns</text>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Border -->
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="18" fill="none" stroke="#334155" stroke-width="1.5"/>
+</svg>
