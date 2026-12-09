@@ -1,0 +1,133 @@
+# Wiki 01 — CLI Reference, Parameters & Environment Variables
+
+[<- Back to Wiki Home](./Home.md) | [Next: Architecture & KV-Cache Engine ->](./02-Architecture-and-KV-Cache-Engine.md)
+
+Reference for every command, flag, `.vcl` input mode, environment variable, and exit code in VCLbot.
+
+---
+
+## 1. Invocation Forms
+
+```bash
+# Interactive status dashboard (no arguments) or multi-turn REPL shell:
+vclbot
+vclbot shell                     # Alias: vclbot -i (/mode, /lint, /review, /sim, /troubleshoot)
+
+# Generate VCL or ask Fastly architecture questions (Brief default; add -v on Mac/GPU):
+vclbot [OPTIONS] "<Prompt>"
+vclbot --help                    # Everyday flags & subcommands
+vclbot --help-all                # Full option & VCLBOT_* environment reference
+
+# Review, lint, format, or inspect a .vcl file in VCLfiles/:
+vclbot -r <file.vcl> [optional focus prompt] [-v] [-d] [-o upgraded.vcl]
+vclbot -l <file.vcl>
+vclbot outline <file.vcl>
+vclbot fmt -w <file.vcl>
+```
+
+---
+
+## 2. Short & Long Flag Reference
+
+| Short | Long Flag(s) | Effect |
+| :---: | :--- | :--- |
+| **`-b`** / **`-c`** | `--brief`, `--concise` | **Brief Mode (Default)**: Emits runnable ```` ```vcl ```` + one plain-English summary sentence (or 4–6 bullets in `LEARN / EXPLAIN`). Recommended everyday mode, especially on CPU / Raspberry Pi 5. |
+| **`-v`** | `--verbose` *(aliases: `-D`, `--detailed`, `--full`)* | **Verbose Mode**: Adds `Design & Fastly Caveats` and `Verification` sections using deep-dive reference specs. Intended for Apple Silicon Metal and desktop GPUs. |
+| **`-r FILE`** | `--review FILE` | **Review & Suggest**: Resolves `FILE` in `VCLfiles/`, runs `<10ms` static pre-checks, and suggests prioritized fixes. |
+| **`-l [FILE]`** | `--lint [FILE]` | **Static Linter**: Offline `<20ms` Fastly compiler, subroutine-scope, symbol, `acl`, heredoc, and secret verifier (`rc=0` clean, `rc=3` issues). |
+| **`-f FILE`** | `--file FILE` | **Attach VCL File**: Reads an existing `.vcl` file to merge into, refactor, debug, or `--audit`. |
+| **`-C`** | `--continue` | **Multi-Turn Continuation**: Appends a follow-up prompt onto the warm KV slot from the previous turn. |
+| **`-d`** | `--diff` | **Unified Diff**: Prints a colorized unified diff between the input `.vcl` file and generated VCL. |
+| **`-e`** | `--explain` | **Explain Mode**: Forces `LEARN / EXPLAIN` mode with zero fenced ```` ```vcl ```` code blocks. |
+| **`-i`** | `--interactive` | **Interactive Shell**: Launches `vclbot shell`. |
+| **`-M SPEC`** | `--model-size SPEC`, `--size SPEC` | **Local GGUF Selector**: One-off override for the local GGUF (`4b`, `4b-q8`, `9b`, `3b`, `1.5b`, `0.8b`, `7b`, or path). |
+| **`-o FILE`** | `--output FILE` | **Verified File Output**: Writes output to `FILE` only if static Fastly linting passes with zero errors. |
+| **`-t`** | `--think-brief` | **Brief Reasoning**: Enables bounded `<think>` planning capped at `192` tokens before streaming. |
+| **`-V`** | `--version` | **Version**: Fast-path version and active default model/context summary. |
+| **`-x`** | `--no-example` | **Exclude Example**: Skips attaching a reference VCL pattern, relying solely on the domain KV snapshot. |
+| **`-y`** | `--copy` | **Clipboard Copy**: Copies verified VCL via SSH/`tmux`-compatible **OSC-52** plus native OS clipboard tools (`pbcopy`, `wl-copy`, `xclip`, `xsel`). |
+
+### Additional Long Flags
+- **`--debug`**: Prints internal `[VCLbot Router]` diagnostics, prefill latency, and speculative draft acceptance on `stderr`.
+- **`--audit`**: Runs `REVIEW / AUDIT` mode (prioritized `CRITICAL` / `HIGH` / `MEDIUM` security and architecture findings).
+- **`--mode {auto,generate,explain,review,audit,debug,troubleshoot}`**: Overrides automatic task-mode detection.
+- **`--fiddle` / `--format {vcl,fiddle,terraform,json}`**: Formats output as Fastly Fiddle panes (`init`, `recv`, `error`, ...), Terraform `fastly_service_vcl` HCL, or JSON.
+- **`--raw` / `--vcl-only`**: Emits raw verified VCL on `stdout` with no Markdown fences or prose.
+- **`--slice-threshold N` (default `350`) & `--full-vcl`**: Controls when Smart Subroutine Slicing activates on large `.vcl` files.
+- **`--instructions FILE` & `--no-instructions`**: Loads an alternate standing-instructions file or skips `VCLfiles/custom_instructions.md`.
+- **`--think` (`768` tok) & `--think-budget N`**: Controls extended `<think>` token ceilings.
+- **`--ctx N|16k|32k|64k|128k`**, **`--max-tokens N`**, **`--temp FLOAT` (default `0.15`)**, **`--draft` / `--no-draft`**, **`--no-auto-fix`**.
+
+---
+
+## 3. Subcommands
+
+| Subcommand | Arguments | Purpose |
+| :--- | :--- | :--- |
+| `vclbot shell` | `[--verbose \| --brief]` | Persistent multi-turn REPL with readline history, tab completion, and `/mode`, `/lint`, `/review`, `/sim`, `/troubleshoot`, `/copy`, `/save`, `/theme`, `/ctx`, `/model`, `/status`, `/doctor`. |
+| `vclbot config` | `[show \| mode brief\|verbose \| ctx <val> \| model <spec> \| theme <name> \| reset]` | Reads or persists CLI defaults in `ui_prefs.json` (`0600`). |
+| `vclbot setup` | `[--local \| --rpi5] [--model <size>] [--dry-run] [--list-models]` | Installs `llama-server` and SHA-256 verified `Qwen3.5-4B-Q4_K_M.gguf` (`2.6 GiB`) or optional models (`4b-q8`, `9b`, `3b`, `1.5b`, `0.8b`, `7b`). |
+| `vclbot upgrade` | `[--pack-only] [--dry-run] [--force]` | Upgrades VCLbot (or the encrypted corpus pack via `--pack-only`) with SHA-256 verification while preserving `VCLfiles/` and models. |
+| `vclbot check-update` | `[--url URL] [--json]` | Checks GitHub Releases `/releases/latest` for newer SemVer versions. |
+| `vclbot about` | *(none)* | Prints authorship, version, 15-domain summary, and non-SLA support scope (`0` LLM calls). |
+| `vclbot files` | *(none)* | Lists `VCLfiles/*.vcl` with line/block counts and static syntax/advisory checks. |
+| `vclbot outline` | `<file.vcl>` | Prints top-level declarations, subroutines, `#FASTLY` macros, return transitions, Shielding guards, and `call` graph edges. |
+| `vclbot fmt` | `<file.vcl> [-w \| --write] [--check]` | Heredoc-safe 2-space VCL formatter keeping `#FASTLY <hook>` flush-left inside `sub vcl_*`. |
+| `vclbot view` / `diff` | `<file.vcl>` / `<old.vcl> [new.vcl]` | Renders syntax-highlighted VCL or a colorized unified diff. |
+| `vclbot copy` / `save` | `[file.vcl]` / `[name.vcl]` | Copies verified VCL to clipboard or saves the last generated VCL into `VCLfiles/<name.vcl>`. |
+| `vclbot simulate` | `<file.vcl> [--url .. --ip .. --country .. --hit]` | Offline `<15ms` control-flow trace across `vcl_recv -> vcl_hash -> vcl_miss/hit -> vcl_fetch -> vcl_deliver/error`. |
+| `vclbot validate-fastly` | `<file.vcl>` | Opt-in Fastly REST API compiler check using `FASTLY_API_TOKEN` and `FASTLY_SERVICE_ID` against an ephemeral cloned draft. |
+| `vclbot docs` | `<query\|url> [--open-md [N]]` | Opt-in search and Markdown reader for official Fastly documentation (`api.fastly.com`). |
+| `vclbot kv` | `[status \| warm-hot \| warm-all \| prune \| clear \| max <N>]` | Manages local KV-cache snapshots (`warm-hot` warms top 5 domains; `warm-all` warms all `15/15` domains). |
+| `vclbot theme` / `ctx` | `[list \| gallery \| <name>]` / `[status \| 16k..128k \| auto]` | Previews/persists syntax themes (25 built-in) or context window defaults. |
+| `vclbot service` | `<install \| status \| logs \| uninstall \| print>` | Registers or inspects the user daemon (`launchd` on macOS, `systemd --user` on Linux/Pi 5). |
+| `vclbot start\|stop\|restart` | `[-M <spec>] [--ctx N]` | Manages the local `llama-server` loopback daemon (`127.0.0.1:8080`). |
+| `vclbot models` / `switch` | `[<spec>]` | Lists installed `.gguf` weights or switches and persists the active local model. |
+| `vclbot doctor` / `status` | *(none)* | Verifies binaries, models, `15/15` domain KV snapshot status, memory (`VmRSS`/`VmLck`), and OS settings. |
+| `vclbot completion` | `[bash \| zsh]` | Emits shell tab-completion scripts. |
+
+---
+
+## 4. Supplying `.vcl` Input & Smart Slicing
+
+Supply existing VCL via any of four methods:
+1. **File flag**: `vclbot -f service.vcl "merge a 20 req/min ERL"` or `vclbot -r sample_edge_service -d`
+2. **Inline `@` reference**: `vclbot "audit @VCLfiles/sample_edge_service.vcl"`
+3. **Standard input**: `cat service.vcl | vclbot "check subroutine scopes"`
+4. **Interactive paste**: `vclbot --paste "fix this JSON heredoc"` (`Ctrl-D` to finish)
+
+Files up to **`350` lines** (`1,200`–`2,500` lines on `16 GB`–`24 GB+` Apple Silicon) attach in full. Larger files automatically use **Smart Subroutine Slicing**, preserving a complete top-level **Symbol & Line Map** plus only the declarations and `vcl_*` hooks relevant to the matched domain (override anytime with `--full-vcl`).
+
+---
+
+## 5. `VCLBOT_*` Environment Variables
+
+Restart `llama-server` (`vclbot restart`) after changing `[Server]` variables:
+
+| Variable | Scope | Default | Description |
+| :--- | :---: | :---: | :--- |
+| `VCLBOT_MODEL_SIZE` | Client+Server | `4b` | Default local GGUF alias (`4b`, `4b-q8`, `9b`, `3b`, `1.5b`, `0.8b`, `7b`). |
+| `VCLBOT_GGUF_PATH` | `[Server]` | `""` | Explicit path to a local `.gguf` file. |
+| `VCLBOT_LOCAL_AI_DIR` / `VCLBOT_LLAMA_SERVER` | `[Server]` | *auto* | Override model/engine root directory or `llama-server` binary path. |
+| `VCLBOT_NUM_CTX` *(or `VCLBOT_CTX`)* | Client+Server | `auto` | Context window (`64k`/`128k` on Apple Silicon Metal, `32k` on desktop Linux, `16k` on `<=8.5 GiB` RAM). |
+| `VCLBOT_BRIEF_DEFAULT` | Client | `1` | `1` = Brief Mode by default; `0` = Verbose (`-v`) by default. |
+| `VCLBOT_SPEC_TYPE` (`_NGRAM_N`, `_NGRAM_M`) | `[Server]` | `ngram-simple` (`10`, `12`) | High-precision self-speculative VCL drafting window (`n=10, m=12`). |
+| `VCLBOT_USE_DRAFT` | `[Server]` | `0` | Opt-in companion `0.8B` drafter (`1` or `--draft`). |
+| `VCLBOT_KV_TYPE_K` / `VCLBOT_KV_TYPE_V` / `VCLBOT_FLASH_ATTN` | `[Server]` | *hardware-tiered* | `q8_0`/`q8_0` + `-fa on` on Apple Silicon Metal; `q8_0`/`f16` + `-fa off` on ARM/x86 CPU. |
+| `VCLBOT_BATCH_SIZE` / `VCLBOT_UBATCH_SIZE` | `[Server]` | *hardware-tiered* | `4096`/`2048` on Metal; `2048`/`512` on CPU/Pi 5. |
+| `VCLBOT_NO_MMAP` / `VCLBOT_MLOCK` | `[Server]` | `auto` | Enables `--no-mmap` automatically on `<=8.5 GiB` Linux hosts; uses `--mlock` when `ulimit -l` permits. |
+| `VCLBOT_CTX_CHECKPOINTS` / `VCLBOT_CHECKPOINT_MIN_STEP` | `[Server]` | `2`–`8` / `1024` | Recurrent DeltaNet state checkpoint count (`3` on Pi 5, `2` on Metal) and step interval. |
+| `VCLBOT_WARMUP` / `VCLBOT_AUTO_SKILL_WARM` / `VCLBOT_MAX_SKILL_CACHES` | Client+Server | `1` / `1` / `20` | Controls disk KV snapshot restoration, first-use snapshot creation, and LRU snapshot retention. |
+| `VCLBOT_STATE_DIR` / `VCLBOT_CACHE_DIR` | Client+Server | *auto* | Custom paths for state/preferences and KV-cache `.bin` files. |
+| `VCLBOT_NO_UPDATE_CHECK` | Client | `0` | Set `1` to disable the 24-hour GitHub release version check. |
+
+---
+
+## 6. Exit Codes
+
+| Code | Meaning |
+| :---: | :--- |
+| `0` | Clean execution (generation passed static Fastly linting, or offline subcommand succeeded). |
+| `1` | Runtime error (missing `.vcl` file, unreachable local `llama-server`, or connection timeout). |
+| `2` | CLI validation or policy refusal (mutually exclusive flags, or disallowed external flag/prompt). |
+| `3` | Static Fastly VCL linter (`vclbot -l`) or formatter check (`vclbot fmt --check`) reported issues. |

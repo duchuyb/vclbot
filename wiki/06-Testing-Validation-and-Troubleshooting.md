@@ -1,0 +1,60 @@
+# Wiki 06 — Testing, Static VCL Validation, Fastly Fiddle & Troubleshooting
+
+[<- Back to Wiki Home](./Home.md) | [Previous: Performance & Pi 5 Tuning](./05-Performance-and-Raspberry-Pi-5-Tuning.md) | [Next: Installation & FAQ ->](./07-Installation-and-FAQ.md)
+
+VCLbot verifies all **299 reference VCL patterns** and **every generated LLM response** statically while maintaining a clear distinction between static syntax checks (`SYNTAX-CHECKED`), offline control-flow simulation (`vclbot simulate`), and live Fastly compiler/Fiddle validation (`FIDDLE-VALIDATED`).
+
+---
+
+## 1. Enforced Static Fastly VCL & Security Checks (`40+` Rules)
+
+Both `vclbot -l <file.vcl>` (`<20ms` offline CLI linter) and VCLbot's post-generation verification gate enforce 40+ Fastly VCL invariants:
+
+| Category | Checked / Rejected Pattern | Why It Matters on Fastly |
+| :--- | :--- | :--- |
+| **Varnish Version & 4–7 Syntax** | Any `vcl <ver>;` header (`vcl 3.0;`, `vcl 4.0;`), `import <vmod>;`, `vcl_synth`, `return(synth(...))`, `return(pipe)`, `vcl_backend_fetch`, `vcl_backend_response`, `vcl_init`, `beresp.uncacheable`, `req.backend_hint`, `return(hash);` in `vcl_recv` | Fastly compiles an extended Varnish 2.1.5 dialect; Varnish 3/4–7 directives fail compilation. |
+| **Protected Headers** | `set`/`unset`/`add`/`remove` on `Content-Length`, `Content-Range`, `Expect`, `Fastly-FF`, `Proxy-Authenticate`, `Proxy-Authorization`, `TE`, `Trailer`, `Transfer-Encoding`, `Upgrade` | Fastly's compiler rejects mutations on these 10 framing and hop-by-hop headers. |
+| **Subroutine Scopes, Exits & ESI** | `beresp.*` outside `vcl_fetch`, `bereq.*` outside `vcl_miss`/`pass`/`fetch`, `resp.*` outside `vcl_deliver`/`log`, `synthetic` outside `vcl_error`, invalid `return(...)`/`error`/`restart`, or `esi;` paired with `beresp.gzip`/`brotli = true` | Enforces per-hook C struct visibility, valid state-machine transitions, and safe ESI assembly. |
+| **ERL & Stdlib Signatures** | `penaltybox.has`/`penaltybox.add` (invalid namespace — must be `ratelimit.penaltybox_has` `2` args and `ratelimit.penaltybox_add` `3` args, `1m..1h`), `ratelimit.check_rate` (`7` args, `window` in `{1,10,60}`, `limit >= 10` RPS), `check_rates` (`11` args), `digest.awsv4_hmac` (`5` args), `bereq.awsv4_sign_with_keys` (`4` args in `miss`/`pass`), `resp.tarpit` (`2` args), or `set` on read-only variables | Catches function namespace/arity hallucinations and sub-10-RPS math errors offline in `<10ms`. |
+| **Declaration Order, Symbols & `acl`s** | Top-level `acl`/`table`/`backend`/`ratecounter`/`penaltybox` nested inside `sub` or placed after `sub`, `#FASTLY <hook>` outside `sub vcl_<hook> {`, undeclared `var.<name>` or `call <sub>`, country strings in `acl { "GB"; }`, invalid `/CIDR` masks, or `/24` country-subnet enumeration drift | Fastly's single-pass compiler requires top-level declarations before use, block-top `declare local`, and IP/CIDR-only `acl` entries (`client.geo.country_code` for countries). |
+| **Heredocs & Secret Hygiene** | Premature `"}` closure inside `{"..."}` JSON heredocs, unbalanced braces across `{tag"..."tag}`, or hardcoded `sk-proj-*`, `sk-ant-*`, `AKIA*`, `GOOG1*`, Bearer/HMAC secrets | Prevents lexer syntax errors and keeps credentials in `write_only=true` Edge Dictionaries (`table.lookup`). |
+| **Mode & Fiddle Honesty** | Emitting ```` ```vcl ```` in `LEARN / EXPLAIN` mode, omitting `client.geo.*` on GeoIP requests, or claiming *"Fiddle test is verified"* | Prevents unsolicited code blocks on conceptual questions and false verification claims. |
+
+---
+
+## 2. Offline Inspection, Formatting, Simulation & Fastly API Validation
+
+```bash
+# List VCLfiles/, inspect call graph & Shielding guards, and check formatting:
+vclbot files
+vclbot outline sample_edge_service.vcl
+vclbot fmt --check sample_edge_service.vcl    # rc=0 formatted, rc=1 needs fmt -w
+
+# Run <20ms offline Fastly compiler & security lint:
+vclbot -l sample_edge_service.vcl
+
+# Simulate request flow across vcl_recv -> vcl_hash -> vcl_miss/hit -> vcl_fetch -> vcl_deliver/error:
+vclbot simulate sample_edge_service.vcl --url /admin --ip 198.51.100.9 --country DE
+vclbot simulate sample_edge_service.vcl --url /assets/logo.png --hit
+
+# Optional live Fastly REST API compiler check (requires FASTLY_API_TOKEN & FASTLY_SERVICE_ID):
+vclbot validate-fastly sample_edge_service.vcl
+```
+
+### Testing in Fastly Fiddle (`--fiddle -y`)
+```bash
+vclbot --fiddle -y "ban users outside the UK and allowlist 203.0.113.0/24"
+```
+Paste `# --- Fiddle pane: init ---` declarations (`acl`, `table`, `ratecounter`, `penaltybox`) into Fiddle's **`init`** pane and each subroutine body into its matching **`recv`**, **`fetch`**, **`deliver`**, or **`error`** pane at `https://fiddle.fastly.dev`.
+
+---
+
+## 3. Troubleshooting
+
+| Symptom | Cause | Resolution |
+| :--- | :--- | :--- |
+| **First query in a domain takes longer before streaming** | That domain's `sk_*.bin` (or `skv_*.bin`) KV snapshot was cold and is being built once on your local hardware. | Subsequent queries in that domain restore in `<1s`. Run `vclbot kv warm-hot` (top 5) or `vclbot kv warm-all` (all 15) to pre-warm upfront. |
+| **Production Fastly `503 Unknown wasm backend`, `Error 54113`, `421`, or challenge loop** | Service chaining, NGWAF backend attachment, HTTP/2 mTLS coalescing, or cookie-overflow issue. | Run `vclbot "<exact symptom>"` (or `/troubleshoot` inside `vclbot shell`) to route to Domain `15` incident diagnostics. |
+| **Disk space used by KV snapshots** | Multiple `.gguf` models each store per-domain `.bin` files in `~/.cache/vclbot/kv-cache/`. | Check `vclbot kv status`, set an LRU ceiling via `vclbot kv max 8`, or run `vclbot kv prune` / `vclbot kv clear`. |
+| **High RAM usage (`>5 GiB`) on an 8 GB Linux host** | An external `llama-server` was launched manually without `--no-mmap`. | Run `vclbot restart` or `vclbot service install` so VCLbot manages `llama-server` with `--no-mmap` (`3.64 GiB` RSS). |
+| **`vclbot copy` over SSH did not update clipboard** | Terminal emulator blocks OSC-52 clipboard writes by default. | Enable OSC-52 clipboard access in iTerm2, Ghostty, Kitty, Alacritty, or Windows Terminal (`tmux` passthrough is automatic). |
