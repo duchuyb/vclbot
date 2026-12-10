@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="VCLbot 25+ Scope-Aware Syntax Themes Preview">
+  <defs>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <clipPath id="studioClip">
+      <rect x="0" y="0" width="1200" height="310" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#studioClip)">
+    <rect width="1200" height="310" fill="url(#studioBg)"/>
+
+    <!-- Header -->
+    <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">Scope-Aware Fastly VCL Theme Studio</text>
+    <text x="366" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#94A3B8">25 built-in TrueColor themes · run `vclbot theme` to browse live</text>
+
+    <!-- 5 Theme Cards (width 216, gap 16, start x=28) -->
+    <!-- Card 1: fastly-dark -->
+    <g transform="translate(28, 56)">
+      <rect width="216" height="196" rx="12" fill="#0D1117" stroke="#FF282D" stroke-width="1.6"/>
+      <rect x="0" y="0" width="216" height="34" rx="12" fill="#161B22"/>
+      <text x="14" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#FF6B6E">fastly-dark ★</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+        <text x="14" y="60" fill="#FF6B6E">sub</text><text x="44" y="60" fill="#FDE047">vcl_fetch {</text>
+        <text x="14" y="82" fill="#FB923C">#FASTLY fetch</text>
+        <text x="14" y="104" fill="#38BDF8">req.url.path</text>
+        <text x="14" y="126" fill="#34D399">beresp.ttl</text><text x="94" y="126" fill="#C084FC">= 5m;</text>
+        <text x="14" y="148" fill="#A78BFA">var.tag</text><text x="72" y="148" fill="#4ADE80">= "edge";</text>
+      </g>
+      <circle cx="24" cy="176" r="6" fill="#38BDF8"/>
+      <circle cx="44" cy="176" r="6" fill="#34D399"/>
+      <circle cx="64" cy="176" r="6" fill="#A78BFA"/>
+      <circle cx="84" cy="176" r="6" fill="#FF6B6E"/>
+      <text x="202" y="180" text-anchor="end" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">Default</text>
+    </g>
+
+    <!-- Card 2: tokyo-night -->
+    <g transform="translate(260, 56)">
+      <rect width="216" height="196" rx="12" fill="#1A1B26" stroke="#3B4261" stroke-width="1.3"/>
+      <rect x="0" y="0" width="216" height="34" rx="12" fill="#24283B"/>
+      <text x="14" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#7AA2F7">tokyo-night</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+        <text x="14" y="60" fill="#BB9AF7">sub</text><text x="44" y="60" fill="#7AA2F7">vcl_fetch {</text>
+        <text x="14" y="82" fill="#FF9E64">#FASTLY fetch</text>
+        <text x="14" y="104" fill="#7DCFFF">req.url.path</text>
+        <text x="14" y="126" fill="#73DACA">beresp.ttl</text><text x="94" y="126" fill="#FF9E64">= 5m;</text>
+        <text x="14" y="148" fill="#E0AF68">var.tag</text><text x="72" y="148" fill="#9ECE6A">= "edge";</text>
+      </g>
+      <circle cx="24" cy="176" r="6" fill="#7DCFFF"/>
+      <circle cx="44" cy="176" r="6" fill="#73DACA"/>
+      <circle cx="64" cy="176" r="6" fill="#E0AF68"/>
+      <circle cx="84" cy="176" r="6" fill="#BB9AF7"/>
+      <text x="202" y="180" text-anchor="end" font-family="-apple-system, sans-serif" font-size="11" fill="#7982A9">Modern Dark</text>
+    </g>
+
+    <!-- Card 3: catppuccin-mocha -->
+    <g transform="translate(492, 56)">
+      <rect width="216" height="196" rx="12" fill="#1E1E2E" stroke="#45475A" stroke-width="1.3"/>
+      <rect x="0" y="0" width="216" height="34" rx="12" fill="#181825"/>
+      <text x="14" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#CBA6F7">catppuccin-mocha</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+        <text x="14" y="60" fill="#CBA6F7">sub</text><text x="44" y="60" fill="#89B4FA">vcl_fetch {</text>
+        <text x="14" y="82" fill="#FAB387">#FASTLY fetch</text>
+        <text x="14" y="104" fill="#89DCEB">req.url.path</text>
+        <text x="14" y="126" fill="#94E2D5">beresp.ttl</text><text x="94" y="126" fill="#FAB387">= 5m;</text>
+        <text x="14" y="148" fill="#F9E2AF">var.tag</text><text x="72" y="148" fill="#A6E3A1">= "edge";</text>
+      </g>
+      <circle cx="24" cy="176" r="6" fill="#89DCEB"/>
+      <circle cx="44" cy="176" r="6" fill="#94E2D5"/>
+      <circle cx="64" cy="176" r="6" fill="#F9E2AF"/>
+      <circle cx="84" cy="176" r="6" fill="#CBA6F7"/>
+      <text x="202" y="180" text-anchor="end" font-family="-apple-system, sans-serif" font-size="11" fill="#9399B2">Modern Dark</text>
+    </g>
+
+    <!-- Card 4: dracula -->
+    <g transform="translate(724, 56)">
+      <rect width="216" height="196" rx="12" fill="#282A36" stroke="#44475A" stroke-width="1.3"/>
+      <rect x="0" y="0" width="216" height="34" rx="12" fill="#21222C"/>
+      <text x="14" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#FF79C6">dracula</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+        <text x="14" y="60" fill="#FF79C6">sub</text><text x="44" y="60" fill="#50FA7B">vcl_fetch {</text>
+        <text x="14" y="82" fill="#FFB86C">#FASTLY fetch</text>
+        <text x="14" y="104" fill="#8BE9FD">req.url.path</text>
+        <text x="14" y="126" fill="#50FA7B">beresp.ttl</text><text x="94" y="126" fill="#BD93F9">= 5m;</text>
+        <text x="14" y="148" fill="#F1FA8C">var.tag</text><text x="72" y="148" fill="#F1FA8C">= "edge";</text>
+      </g>
+      <circle cx="24" cy="176" r="6" fill="#8BE9FD"/>
+      <circle cx="44" cy="176" r="6" fill="#50FA7B"/>
+      <circle cx="64" cy="176" r="6" fill="#F1FA8C"/>
+      <circle cx="84" cy="176" r="6" fill="#FF79C6"/>
+      <text x="202" y="180" text-anchor="end" font-family="-apple-system, sans-serif" font-size="11" fill="#A6ACCD">Classic Dark</text>
+    </g>
+
+    <!-- Card 5: github-light -->
+    <g transform="translate(956, 56)">
+      <rect width="216" height="196" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.3"/>
+      <rect x="0" y="0" width="216" height="34" rx="12" fill="#F6F8FA"/>
+      <text x="14" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#24292F">github-light</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+        <text x="14" y="60" fill="#CF222E">sub</text><text x="44" y="60" fill="#8250DF">vcl_fetch {</text>
+        <text x="14" y="82" fill="#953800">#FASTLY fetch</text>
+        <text x="14" y="104" fill="#0550AE">req.url.path</text>
+        <text x="14" y="126" fill="#116329">beresp.ttl</text><text x="94" y="126" fill="#0550AE">= 5m;</text>
+        <text x="14" y="148" fill="#8250DF">var.tag</text><text x="72" y="148" fill="#0A3069">= "edge";</text>
+      </g>
+      <circle cx="24" cy="176" r="6" fill="#0550AE"/>
+      <circle cx="44" cy="176" r="6" fill="#116329"/>
+      <circle cx="64" cy="176" r="6" fill="#8250DF"/>
+      <circle cx="84" cy="176" r="6" fill="#CF222E"/>
+      <text x="202" y="180" text-anchor="end" font-family="-apple-system, sans-serif" font-size="11" fill="#57606A">Daylight</text>
+    </g>
+
+    <!-- Bottom 3-Scope Legend -->
+    <g transform="translate(28, 272)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#CBD5E1">
+      <circle cx="8" cy="8" r="5" fill="#38BDF8"/>
+      <text x="20" y="12.5"><tspan font-weight="700" fill="#F8FAFC">Client / Edge Ingress:</tspan> req.*, client.*, tls.*, fastly.*, waf.*</text>
+
+      <circle cx="420" cy="8" r="5" fill="#34D399"/>
+      <text x="432" y="12.5"><tspan font-weight="700" fill="#F8FAFC">Origin Fetch:</tspan> bereq.*, beresp.*, stale.*, backend.*</text>
+
+      <circle cx="798" cy="8" r="5" fill="#A78BFA"/>
+      <text x="810" y="12.5"><tspan font-weight="700" fill="#F8FAFC">Cache / Egress / Local:</tspan> obj.*, resp.*, var.*, time.*</text>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="308.5" rx="16" fill="none" stroke="#334155" stroke-width="1.5"/>
+</svg>
