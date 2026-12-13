@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="VCLbot Terminal Output Showing Canonical Fastly ERL VCL and Static Compiler Verification">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#090D13"/>
+    </linearGradient>
+    <linearGradient id="titleBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#161B22"/>
+      <stop offset="100%" stop-color="#1C2330"/>
+    </linearGradient>
+    <clipPath id="termClip">
+      <rect x="0" y="0" width="1200" height="500" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#termClip)">
+    <rect width="1200" height="500" fill="url(#termBg)"/>
+    <!-- Window Title Bar -->
+    <rect x="0" y="0" width="1200" height="42" fill="url(#titleBar)"/>
+    <line x1="0" y1="42" x2="1200" y2="42" stroke="#30363D" stroke-width="1"/>
+    <circle cx="24" cy="21" r="6" fill="#FF5F56"/>
+    <circle cx="44" cy="21" r="6" fill="#FFBD2E"/>
+    <circle cx="64" cy="21" r="6" fill="#27C93F"/>
+    <text x="600" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#8B949E">vclbot · theme: fastly-dark · model: Qwen3.5-4B-Q4_K_M · loopback: 127.0.0.1:8080</text>
+    <rect x="1038" y="10" width="142" height="22" rx="11" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="1109" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#34D399">100% LOCAL</text>
+
+    <!-- Command Prompt -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14">
+      <text x="26" y="74" fill="#34D399" font-weight="700">$</text>
+      <text x="44" y="74" fill="#F8FAFC" font-weight="700">vclbot</text>
+      <text x="104" y="74" fill="#38BDF8">-y</text>
+      <text x="130" y="74" fill="#FDE68A">"write an ERL of 20 req/min and block for 5 minutes"</text>
+
+      <!-- Code Card Background -->
+      <rect x="24" y="92" width="1152" height="332" rx="10" fill="#111722" stroke="#263244" stroke-width="1"/>
+      <!-- Gutter -->
+      <rect x="25" y="93" width="46" height="330" rx="9" fill="#0D121B"/>
+      <g fill="#475569" font-size="12.5" text-anchor="end">
+        <text x="60" y="116">1</text>
+        <text x="60" y="137">2</text>
+        <text x="60" y="158">3</text>
+        <text x="60" y="179">4</text>
+        <text x="60" y="200">5</text>
+        <text x="60" y="221">6</text>
+        <text x="60" y="242">7</text>
+        <text x="60" y="263">8</text>
+        <text x="60" y="284">9</text>
+        <text x="60" y="305">10</text>
+        <text x="60" y="326">11</text>
+        <text x="60" y="347">12</text>
+        <text x="60" y="368">13</text>
+        <text x="60" y="389">14</text>
+        <text x="60" y="410">15</text>
+      </g>
+
+      <!-- Line 1 -->
+      <text x="86" y="116" fill="#FF6B6E" font-weight="700">ratecounter</text>
+      <text x="188" y="116" fill="#F8FAFC">rc {}</text>
+      <text x="258" y="116" fill="#FF6B6E" font-weight="700">penaltybox</text>
+      <text x="352" y="116" fill="#F8FAFC">pb {}</text>
+
+      <!-- Line 2 -->
+      <text x="86" y="137" fill="#FF6B6E" font-weight="700">sub</text>
+      <text x="120" y="137" fill="#FDE047" font-weight="700">vcl_recv</text>
+      <text x="196" y="137" fill="#CBD5E1">{</text>
+
+      <!-- Line 3 -->
+      <text x="86" y="158" fill="#FB923C" font-weight="700">#FASTLY recv</text>
+
+      <!-- Line 4 -->
+      <text x="104" y="179" fill="#FF6B6E" font-weight="700">if</text>
+      <text x="128" y="179" fill="#CBD5E1">(</text>
+      <text x="138" y="179" fill="#38BDF8">fastly.ff.visits_this_service</text>
+      <text x="392" y="179" fill="#F472B6">==</text>
+      <text x="416" y="179" fill="#C084FC">0</text>
+      <text x="428" y="179" fill="#CBD5E1">) {</text>
+
+      <!-- Line 5 -->
+      <text x="122" y="200" fill="#FF6B6E" font-weight="700">if</text>
+      <text x="146" y="200" fill="#CBD5E1">(</text>
+      <text x="156" y="200" fill="#FDE047">ratelimit.penaltybox_has</text>
+      <text x="364" y="200" fill="#CBD5E1">(pb,</text>
+      <text x="406" y="200" fill="#38BDF8">client.ip</text>
+      <text x="486" y="200" fill="#CBD5E1">)) {</text>
+      <text x="526" y="200" fill="#FF6B6E" font-weight="700">error</text>
+      <text x="576" y="200" fill="#C084FC">429</text>
+      <text x="610" y="200" fill="#4ADE80">"Too Many Requests"</text>
+      <text x="776" y="200" fill="#CBD5E1">; }</text>
+
+      <!-- Line 6 -->
+      <text x="122" y="221" fill="#FF6B6E" font-weight="700">if</text>
+      <text x="146" y="221" fill="#CBD5E1">(</text>
+      <text x="156" y="221" fill="#FDE047">ratelimit.ratecounter_increment</text>
+      <text x="424" y="221" fill="#CBD5E1">(rc,</text>
+      <text x="466" y="221" fill="#38BDF8">client.ip</text>
+      <text x="546" y="221" fill="#CBD5E1">,</text>
+      <text x="560" y="221" fill="#C084FC">1</text>
+      <text x="570" y="221" fill="#CBD5E1">)</text>
+      <text x="584" y="221" fill="#F472B6">&gt;</text>
+      <text x="600" y="221" fill="#C084FC">20</text>
+      <text x="620" y="221" fill="#CBD5E1">) {</text>
+
+      <!-- Line 7 -->
+      <text x="140" y="242" fill="#FDE047">ratelimit.penaltybox_add</text>
+      <text x="348" y="242" fill="#CBD5E1">(pb,</text>
+      <text x="390" y="242" fill="#38BDF8">client.ip</text>
+      <text x="470" y="242" fill="#CBD5E1">,</text>
+      <text x="484" y="242" fill="#C084FC">5m</text>
+      <text x="504" y="242" fill="#CBD5E1">);</text>
+      <text x="530" y="242" fill="#FF6B6E" font-weight="700">error</text>
+      <text x="580" y="242" fill="#C084FC">429</text>
+      <text x="614" y="242" fill="#4ADE80">"Too Many Requests"</text>
+      <text x="780" y="242" fill="#CBD5E1">;</text>
+
+      <!-- Line 8 -->
+      <text x="86" y="263" fill="#CBD5E1">    }  }  }</text>
+
+      <!-- Line 9 -->
+      <text x="86" y="284" fill="#FF6B6E" font-weight="700">sub</text>
+      <text x="120" y="284" fill="#FDE047" font-weight="700">vcl_error</text>
+      <text x="204" y="284" fill="#CBD5E1">{</text>
+
+      <!-- Line 10 -->
+      <text x="86" y="305" fill="#FB923C" font-weight="700">#FASTLY error</text>
+
+      <!-- Line 11 -->
+      <text x="104" y="326" fill="#FF6B6E" font-weight="700">if</text>
+      <text x="128" y="326" fill="#CBD5E1">(</text>
+      <text x="138" y="326" fill="#A78BFA">obj.status</text>
+      <text x="228" y="326" fill="#F472B6">==</text>
+      <text x="252" y="326" fill="#C084FC">429</text>
+      <text x="280" y="326" fill="#CBD5E1">) {</text>
+
+      <!-- Line 12 -->
+      <text x="122" y="347" fill="#FF6B6E" font-weight="700">set</text>
+      <text x="156" y="347" fill="#A78BFA">obj.http.Cache-Control</text>
+      <text x="348" y="347" fill="#F472B6">=</text>
+      <text x="364" y="347" fill="#4ADE80">"no-store"</text>
+      <text x="452" y="347" fill="#CBD5E1">;</text>
+      <text x="470" y="347" fill="#FF6B6E" font-weight="700">set</text>
+      <text x="504" y="347" fill="#A78BFA">obj.http.Retry-After</text>
+      <text x="680" y="347" fill="#F472B6">=</text>
+      <text x="696" y="347" fill="#4ADE80">"300"</text>
+      <text x="742" y="347" fill="#CBD5E1">;</text>
+
+      <!-- Line 13 -->
+      <text x="122" y="368" fill="#FF6B6E" font-weight="700">set</text>
+      <text x="156" y="368" fill="#A78BFA">obj.http.Content-Type</text>
+      <text x="340" y="368" fill="#F472B6">=</text>
+      <text x="356" y="368" fill="#4ADE80">"text/plain; charset=utf-8"</text>
+      <text x="590" y="368" fill="#CBD5E1">;</text>
+
+      <!-- Line 14 -->
+      <text x="122" y="389" fill="#FF6B6E" font-weight="700">synthetic</text>
+      <text x="208" y="389" fill="#4ADE80">"Too Many Requests. Please retry in 5 minutes."</text>
+      <text x="612" y="389" fill="#CBD5E1">;</text>
+
+      <!-- Line 15 -->
+      <text x="122" y="410" fill="#FF6B6E" font-weight="700">return</text>
+      <text x="176" y="410" fill="#CBD5E1">(deliver);  }  }</text>
+    </g>
+
+    <!-- Summary + Modern Two-Tone Telemetry Footer -->
+    <text x="26" y="448" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#CBD5E1">Enforces 20 requests/min per client IP at the outer edge and blocks excess traffic in a penaltybox for 5 minutes.</text>
+    <text x="26" y="476" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#34D399">✓ VCL syntax verified</text>
+    <text x="206" y="476" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#8B949E">· ~198 tok · 54.2 tok/s · 4.1s · Copied to clipboard (OSC-52)</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="498.5" rx="14" fill="none" stroke="#30363D" stroke-width="1.5"/>
+</svg>
