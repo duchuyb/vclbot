@@ -1,0 +1,17 @@
+# VCLbot Custom Regression & Feedback Prompts (`VCLfiles/debug_prompts.txt`)
+# -----------------------------------------------------------------------------
+# Uncomment or add 1 prompt per line below. When `vclbot diag` (or `vclbot --debug-suite`)
+# runs, every uncommented line is automatically tested alongside VCLbot's built-in checks!
+#
+# Line format:
+#   [optional flags: -b | -v | -e | --fiddle | --raw | --mode <m>] <prompt> [|| must: <regex>] [|| forbid: <regex>]
+#
+# Lines starting with `#` are ignored (0 overhead when all lines are commented).
+# Run offline routing/budget check only:   vclbot diag --offline
+# Run live performance + drift + save:     vclbot diag --save
+# -----------------------------------------------------------------------------
+
+# -b write an ERL of 20req/per min - block for 5 minutes || must: ratecounter_increment || forbid: check_rate
+# -v I have identified a JA3/JA4 signature that I would like to block, suggest a rule that would accomplish this? - as NGWAF rule || must: X-Client-JA4 || forbid: table\.lookup
+# -b ban users outside the UK and allowlist 203.0.113.0/24 || must: client\.geo\.country_code
+# -e How many unique custom agent response codes does Fastly Next-Gen WAF support beyond 406? || must: \b5\b || forbid: ```vcl
